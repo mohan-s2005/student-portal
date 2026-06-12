@@ -1,17 +1,12 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Dashboard</title>
-</head>
-<body>
+{% extends 'base.html' %}
 
-<h1>Student Portal</h1>
+{% block title %}Dashboard - Student Portal{% endblock %}
 
-<h2>Welcome {{ username }}</h2>
-
-<a href="/logout">
-    Logout
-</a>
-
-</body>
-</html>
+{% block content %}
+    <h2>Welcome, {{ username }}!</h2>
+    <p style="text-align: center; color: #666;">You have successfully accessed the student portal dashboard.</p>
+    
+    <div class="links" style="margin-top: 30px;">
+        <a href="{{ url_for('logout') }}" style="color: #dc3545; font-weight: bold;">Logout</a>
+    </div>
+{% endblock %} 
